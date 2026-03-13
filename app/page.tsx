@@ -46,16 +46,13 @@ function UploadArea({
 
   return (
     <div className="flex-1 flex flex-col items-center gap-4">
-      <div
-        className="comic-title text-lg tracking-wide"
-        style={{ color: "#FFD600", textShadow: "2px 2px 0 #000" }}
-      >
+      <div className="text-sm font-bold tracking-widest text-[#202DED] uppercase">
         {label}
       </div>
       <div
-        className={`relative w-full aspect-[9/5] comic-card cursor-pointer transition-all overflow-hidden ${
-          dragging ? "!border-[#FFD600] !bg-[#FFD600]/20" : "hover:border-white/50"
-        } ${image ? "!border-[#FFD600]/60" : ""}`}
+        className={`relative w-full aspect-[9/5] border border-white/10 rounded cursor-pointer transition-all overflow-hidden ${
+          dragging ? "border-[#202DED] bg-[#202DED]/10" : "hover:border-white/30"
+        } ${image ? "border-[#202DED]/50" : ""}`}
         onClick={() => inputRef.current?.click()}
         onDragOver={(e) => {
           e.preventDefault();
@@ -69,6 +66,10 @@ function UploadArea({
           if (file) handleFile(file);
         }}
       >
+        <div className="hud-corner hud-corner-tl" />
+        <div className="hud-corner hud-corner-tr" />
+        <div className="hud-corner hud-corner-bl" />
+        <div className="hud-corner hud-corner-br" />
         {image ? (
           <img
             src={image}
@@ -76,9 +77,21 @@ function UploadArea({
             className="w-full h-full object-contain p-2"
           />
         ) : (
-          <div className="flex flex-col items-center justify-center h-full text-white/40">
-            <div className="text-4xl mb-2">+</div>
-            <span className="text-sm font-bold">名刺をアップロード</span>
+          <div className="flex flex-col items-center justify-center h-full text-white/30">
+            <svg
+              className="w-10 h-10 mb-2"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1}
+                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+              />
+            </svg>
+            <span className="text-xs">名刺をアップロード</span>
           </div>
         )}
       </div>
@@ -124,27 +137,26 @@ function PowerCounter({
   }, [target, duration, onDone]);
 
   return (
-    <span className="tabular-nums">{current.toLocaleString()}</span>
+    <span className="font-[var(--font-display)] tabular-nums">{current.toLocaleString()}</span>
   );
 }
 
 function ScouterLoading() {
   return (
     <div className="flex flex-col items-center gap-8 py-16">
-      <div className="relative w-40 h-40">
-        <div className="absolute inset-0 border-[6px] border-[#FFD600]/40 rounded-full animate-spin-slow" />
-        <div className="absolute inset-4 border-4 border-white/20 rounded-full animate-spin-slow" style={{ animationDirection: "reverse" }} />
+      <div className="relative w-48 h-48">
+        <div className="absolute inset-0 border-2 border-[#202DED]/30 rounded-full animate-hud" />
+        <div className="absolute inset-4 border border-[#202DED]/20 rounded-full" />
+        <div className="absolute inset-8 border border-[#202DED]/10 rounded-full" />
         <div className="absolute inset-0 flex items-center justify-center">
-          <div
-            className="comic-title text-xl text-[#FFD600]"
-            style={{ textShadow: "2px 2px 0 #000" }}
-          >
-            解析中
+          <div className="text-[#202DED] text-xs tracking-[0.3em] uppercase animate-pulse">
+            SCANNING
           </div>
         </div>
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-full bg-gradient-to-b from-transparent via-[#202DED]/40 to-transparent animate-scouter" />
       </div>
-      <div className="text-white/70 text-lg font-bold tracking-wide">
-        名刺のチカラを測定中...!!
+      <div className="text-white/40 text-sm tracking-widest">
+        名刺を解析中...
       </div>
     </div>
   );
@@ -152,13 +164,11 @@ function ScouterLoading() {
 
 function ResultCard({
   data,
-  image,
   isWinner,
   label,
   showResult,
 }: {
   data: PlayerData;
-  image: string | null;
   isWinner: boolean;
   label: string;
   showResult: boolean;
@@ -168,39 +178,31 @@ function ResultCard({
 
   return (
     <div
-      className={`flex-1 relative comic-card p-6 transition-all ${
+      className={`flex-1 relative border rounded p-6 transition-all ${
         isWinner && countDone
-          ? "!border-[#FFD600] animate-winner"
-          : ""
+          ? "border-[#FF6B5B] animate-winner"
+          : "border-white/10"
       }`}
     >
-      <div
-        className="comic-title text-center text-base mb-4"
-        style={{ color: "#FFD600", textShadow: "2px 2px 0 #000" }}
-      >
+      <div className="hud-corner hud-corner-tl" />
+      <div className="hud-corner hud-corner-tr" />
+      <div className="hud-corner hud-corner-bl" />
+      <div className="hud-corner hud-corner-br" />
+
+      <div className="text-xs text-[#202DED] tracking-widest mb-4 uppercase font-bold">
         {label}
       </div>
 
-      {image && (
-        <div className="mb-4 rounded-xl overflow-hidden border-2 border-white/20">
-          <img
-            src={image}
-            alt="名刺"
-            className="w-full h-auto object-contain bg-white/5"
-          />
-        </div>
-      )}
-
       <div className="space-y-2 mb-6">
-        <div className="text-2xl font-extrabold">{data.name}</div>
-        <div className="text-white/70 text-base font-bold">{data.company}</div>
-        <div className="text-white/50 text-sm">{data.title}</div>
+        <div className="text-xl font-bold">{data.name}</div>
+        <div className="text-white/50 text-sm">{data.company}</div>
+        <div className="text-white/40 text-xs">{data.title}</div>
         {data.qualifications.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 mt-3">
+          <div className="flex flex-wrap gap-1 mt-2">
             {data.qualifications.map((q, i) => (
               <span
                 key={i}
-                className="text-xs px-3 py-1 bg-[#FFD600]/20 border-2 border-[#FFD600]/40 text-[#FFD600] rounded-full font-bold"
+                className="text-[10px] px-2 py-0.5 border border-[#202DED]/30 text-[#202DED] rounded"
               >
                 {q}
               </span>
@@ -208,23 +210,17 @@ function ResultCard({
           </div>
         )}
         {data.special !== "なし" && data.special !== "不明" && (
-          <div className="text-sm text-[#FF1744] font-bold mt-2">
+          <div className="text-[10px] text-[#FF6B5B] mt-1">
             {data.special}
           </div>
         )}
       </div>
 
-      <div className="border-t-2 border-white/20 pt-4">
-        <div className="text-xs text-white/40 mb-2 tracking-widest font-bold uppercase">
+      <div className="border-t border-white/10 pt-4">
+        <div className="text-xs text-white/30 mb-1 tracking-widest">
           POWER LEVEL
         </div>
-        <div
-          className="comic-title text-5xl"
-          style={{
-            color: "#FFD600",
-            textShadow: "3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000",
-          }}
-        >
+        <div className="text-4xl font-black text-white">
           {showResult ? (
             <PowerCounter target={data.power} onDone={handleDone} />
           ) : (
@@ -234,20 +230,15 @@ function ResultCard({
       </div>
 
       {isWinner && countDone && (
-        <div className="absolute -top-5 left-1/2 -translate-x-1/2 animate-bounce-in">
-          <div
-            className="comic-btn bg-[#FF1744] text-white text-lg px-8 py-1"
-            style={{ boxShadow: "3px 3px 0 #000" }}
-          >
-            WIN!!
-          </div>
+        <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#FF6B5B] text-white text-xs font-bold px-4 py-1 rounded tracking-widest">
+          WIN
         </div>
       )}
 
       {showResult && (
-        <div className="mt-4 space-y-1 text-xs text-white/30 font-bold">
+        <div className="mt-4 space-y-1 text-[10px] text-white/25">
           <div>
-            企業 x{data.breakdown.companyMultiplier} / 肩書き{" "}
+            企業 ×{data.breakdown.companyMultiplier} / 肩書き{" "}
             {data.breakdown.titleScore}
           </div>
           <div>
@@ -314,70 +305,72 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col items-center px-6 py-12 max-w-4xl mx-auto">
       {/* Header */}
-      <header className="text-center mb-16">
-        <h1 className="comic-title text-5xl md:text-8xl mb-4">
-          名刺<span style={{ color: "#FFD600" }}>バトラー</span>
+      <header className="text-center mb-12">
+        <h1
+          className="text-5xl md:text-7xl font-black tracking-tight mb-3"
+          style={{ fontFamily: "var(--font-display), serif" }}
+        >
+          名刺<span className="text-[#202DED]">バトラー</span>
         </h1>
-        <p className="text-white/60 text-lg font-bold tracking-wide">
+        <p className="text-white/40 text-sm tracking-widest">
           大変お世話になっております。
         </p>
       </header>
 
       {/* Top Phase */}
       {phase === "top" && (
-        <div className="flex flex-col items-center gap-12 w-full">
-          <div className="comic-card p-8 w-full max-w-lg text-center">
-            <div
-              className="comic-title text-xl mb-6"
-              style={{ color: "#FFD600", textShadow: "2px 2px 0 #000" }}
-            >
-              あそびかた
+        <div className="flex flex-col items-center gap-10 w-full">
+          <div className="relative border border-white/10 rounded p-8 w-full max-w-lg text-center">
+            <div className="hud-corner hud-corner-tl" />
+            <div className="hud-corner hud-corner-tr" />
+            <div className="hud-corner hud-corner-bl" />
+            <div className="hud-corner hud-corner-br" />
+            <div className="text-xs text-[#202DED] tracking-widest mb-4 uppercase font-bold">
+              RULES
             </div>
-            <div className="space-y-4 text-base text-white/70 font-bold">
-              <p>1. 2枚の名刺を撮影・アップロード!!</p>
-              <p>2. AIが名刺の情報を解析!!</p>
-              <p>3. 企業・肩書き・資格・画数から戦闘力を算出!!</p>
-              <p>4. より高い戦闘力の名刺が勝利!!!</p>
+            <div className="space-y-3 text-sm text-white/50">
+              <p>1. 2枚の名刺を撮影・アップロード</p>
+              <p>2. AIが名刺の情報を解析</p>
+              <p>3. 企業・肩書き・資格・画数から戦闘力を算出</p>
+              <p>4. より高い戦闘力の名刺が勝利！</p>
             </div>
           </div>
           <button
             onClick={() => setPhase("upload")}
-            className="comic-btn bg-[#FFD600] text-black text-xl px-14 py-5 tracking-wide"
+            className="bg-[#202DED] text-white font-bold text-lg px-12 py-4 rounded tracking-widest hover:bg-[#1a25c7] transition-colors uppercase"
           >
-            バトル開始だ!!!
+            Battle Start
           </button>
         </div>
       )}
 
       {/* Upload Phase */}
       {phase === "upload" && (
-        <div className="flex flex-col items-center gap-10 w-full">
+        <div className="flex flex-col items-center gap-8 w-full">
           {error && (
-            <div className="comic-card !border-[#FF1744] bg-[#FF1744]/20 px-6 py-3 text-base font-bold">
-              {error}
-            </div>
+            <div className="text-[#FF6B5B] text-sm text-center">{error}</div>
           )}
-          <div className="flex flex-col md:flex-row gap-8 w-full items-center">
-            <UploadArea label="PLAYER 1" image={p1Image} onImage={setP1Image} />
+          <div className="flex flex-col md:flex-row gap-8 w-full">
+            <UploadArea label="Player 1" image={p1Image} onImage={setP1Image} />
             <div className="flex items-center justify-center">
-              <span className="vs-text text-4xl animate-float">VS</span>
+              <span className="text-3xl font-black text-[#202DED]">VS</span>
             </div>
-            <UploadArea label="PLAYER 2" image={p2Image} onImage={setP2Image} />
+            <UploadArea label="Player 2" image={p2Image} onImage={setP2Image} />
           </div>
           <button
             onClick={startBattle}
             disabled={!p1Image || !p2Image}
-            className={`comic-btn text-xl px-14 py-5 tracking-wide ${
+            className={`font-bold text-lg px-12 py-4 rounded tracking-widest transition-all uppercase ${
               p1Image && p2Image
-                ? "bg-[#FF1744] text-white cursor-pointer"
-                : "bg-white/10 text-white/30 cursor-not-allowed !shadow-none !border-white/10"
+                ? "bg-[#FF6B5B] text-white hover:bg-[#e55a4a] cursor-pointer"
+                : "bg-white/5 text-white/20 cursor-not-allowed"
             }`}
           >
-            バトル開始!!!
+            バトル開始
           </button>
           <button
             onClick={reset}
-            className="text-white/40 text-sm font-bold hover:text-white/70 transition-colors"
+            className="text-white/30 text-xs hover:text-white/60 transition-colors"
           >
             トップに戻る
           </button>
@@ -389,45 +382,40 @@ export default function Home() {
 
       {/* Result Phase */}
       {phase === "result" && p1Data && p2Data && (
-        <div className="flex flex-col items-center gap-10 w-full">
-          <div className="flex flex-col md:flex-row gap-8 w-full">
+        <div className="flex flex-col items-center gap-8 w-full">
+          <div className="flex flex-col md:flex-row gap-6 w-full">
             <ResultCard
               data={p1Data}
-              image={p1Image}
               isWinner={p1Data.power > p2Data.power}
-              label="PLAYER 1"
+              label="Player 1"
               showResult={showResult}
             />
             <div className="flex items-center justify-center">
-              <span className="vs-text text-3xl">VS</span>
+              <span className="text-2xl font-black text-white/20">VS</span>
             </div>
             <ResultCard
               data={p2Data}
-              image={p2Image}
               isWinner={p2Data.power > p1Data.power}
-              label="PLAYER 2"
+              label="Player 2"
               showResult={showResult}
             />
           </div>
           {showResult && p1Data.power === p2Data.power && (
-            <div
-              className="comic-title text-3xl animate-bounce-in"
-              style={{ color: "#FFD600", textShadow: "3px 3px 0 #000" }}
-            >
-              DRAW!!
+            <div className="text-[#202DED] text-xl font-bold tracking-widest">
+              DRAW
             </div>
           )}
           <button
             onClick={reset}
-            className="comic-btn bg-[#FFD600] text-black text-lg px-12 py-4 tracking-wide"
+            className="bg-white/5 border border-white/10 text-white font-bold px-10 py-3 rounded tracking-widest hover:bg-white/10 transition-colors text-sm uppercase"
           >
-            もう一度バトル!!!
+            もう一度バトル
           </button>
         </div>
       )}
 
       {/* Footer */}
-      <footer className="mt-auto pt-16 text-white/20 text-sm font-bold tracking-widest">
+      <footer className="mt-auto pt-16 text-white/15 text-xs tracking-widest">
         MEISHI BATTLER
       </footer>
     </div>

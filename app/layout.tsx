@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import { Dela_Gothic_One, M_PLUS_Rounded_1c } from "next/font/google";
+import { Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-const delaGothic = Dela_Gothic_One({
+const playfair = Playfair_Display({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: "400",
-});
-
-const mplus = M_PLUS_Rounded_1c({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "700", "800"],
+  weight: ["400", "700", "900"],
 });
 
 export const metadata: Metadata = {
@@ -45,7 +39,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body className={`${delaGothic.variable} ${mplus.variable} antialiased`}>{children}</body>
+      <body className={`${playfair.variable} antialiased`}>{children}</body>
     </html>
   );
 }
