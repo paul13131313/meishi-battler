@@ -167,11 +167,13 @@ function ResultCard({
   isWinner,
   label,
   showResult,
+  image,
 }: {
   data: PlayerData;
   isWinner: boolean;
   label: string;
   showResult: boolean;
+  image: string | null;
 }) {
   const [countDone, setCountDone] = useState(false);
   const handleDone = useCallback(() => setCountDone(true), []);
@@ -192,6 +194,16 @@ function ResultCard({
       <div className="text-xs text-[#202DED] tracking-widest mb-4 uppercase font-bold">
         {label}
       </div>
+
+      {image && (
+        <div className="mb-4 rounded overflow-hidden border border-white/10">
+          <img
+            src={image}
+            alt="名刺"
+            className="w-full h-auto object-contain bg-white/5"
+          />
+        </div>
+      )}
 
       <div className="space-y-2 mb-6">
         <div className="text-xl font-bold">{data.name}</div>
@@ -389,6 +401,7 @@ export default function Home() {
               isWinner={p1Data.power > p2Data.power}
               label="Player 1"
               showResult={showResult}
+              image={p1Image}
             />
             <div className="flex items-center justify-center">
               <span className="text-2xl font-black text-white/20">VS</span>
@@ -398,6 +411,7 @@ export default function Home() {
               isWinner={p2Data.power > p1Data.power}
               label="Player 2"
               showResult={showResult}
+              image={p2Image}
             />
           </div>
           {showResult && p1Data.power === p2Data.power && (
