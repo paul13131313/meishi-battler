@@ -2,8 +2,10 @@
 
 @theme inline {
   --font-display: var(--font-display);
-  --color-primary: #202DED;
-  --color-accent: #FF6B5B;
+  --font-body: var(--font-body);
+  --color-primary: #0044FF;
+  --color-accent: #FFD600;
+  --color-hot: #FF1744;
 }
 
 * {
@@ -13,10 +15,11 @@
 }
 
 body {
-  background: #000;
+  background: linear-gradient(180deg, #001AFF 0%, #0033CC 40%, #002299 100%);
   color: #fff;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-body), "M PLUS Rounded 1c", -apple-system, BlinkMacSystemFont, sans-serif;
   min-height: 100vh;
+  line-height: 2;
 }
 
 @keyframes countUp {
@@ -24,47 +27,111 @@ body {
   to { opacity: 1; }
 }
 
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(32, 45, 237, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(32, 45, 237, 0.6); }
-}
-
 @keyframes winner-flash {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
 }
 
 @keyframes scouter-scan {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
 }
 
-@keyframes hud-border {
-  0% { border-color: rgba(32, 45, 237, 0.3); }
-  50% { border-color: rgba(32, 45, 237, 0.8); }
-  100% { border-color: rgba(32, 45, 237, 0.3); }
+@keyframes bounce-in {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 .animate-winner {
-  animation: winner-flash 0.5s ease-in-out 3;
+  animation: winner-flash 0.3s ease-in-out 5;
 }
 
 .animate-scouter {
-  animation: scouter-scan 1.5s ease-in-out infinite;
+  animation: scouter-scan 1.2s ease-in-out infinite;
 }
 
-.animate-hud {
-  animation: hud-border 2s ease-in-out infinite;
+.animate-bounce-in {
+  animation: bounce-in 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
 }
 
-.hud-corner {
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  border-color: #202DED;
+.animate-shake {
+  animation: shake 0.6s ease-in-out;
 }
 
-.hud-corner-tl { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
-.hud-corner-tr { top: -1px; right: -1px; border-top: 2px solid; border-right: 2px solid; }
-.hud-corner-bl { bottom: -1px; left: -1px; border-bottom: 2px solid; border-left: 2px solid; }
-.hud-corner-br { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 4s linear infinite;
+}
+
+.comic-title {
+  font-family: var(--font-display), sans-serif;
+  text-shadow:
+    4px 4px 0 #000,
+    -2px -2px 0 #000,
+    2px -2px 0 #000,
+    -2px 2px 0 #000,
+    0 4px 0 #000;
+}
+
+.comic-border {
+  border: 4px solid #000;
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+.comic-btn {
+  border: 4px solid #000;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 #000;
+  transition: all 0.1s;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 800;
+}
+
+.comic-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.comic-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #000;
+}
+
+.comic-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.2);
+}
+
+.vs-text {
+  font-family: var(--font-display), sans-serif;
+  color: #FFD600;
+  text-shadow:
+    3px 3px 0 #000,
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000;
+}
