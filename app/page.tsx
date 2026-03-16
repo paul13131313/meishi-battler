@@ -315,7 +315,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center px-6 py-12 max-w-4xl mx-auto">
+    <div className="min-h-screen flex flex-col items-center justify-center px-6 py-12">
       {/* Header */}
       <header className="text-center mb-12">
         <h1
