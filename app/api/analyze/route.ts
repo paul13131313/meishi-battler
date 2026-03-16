@@ -10,8 +10,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "画像が必要です" }, { status: 400 });
   }
 
-  const base64Data = image.replace(/^data:image\/\w+;base64,/, "");
-  const mediaType = image.match(/^data:(image\/\w+);/)?.[1] || "image/jpeg";
+  const mediaTypeMatch = image.match(/data:([^;]+);base64,/);
+  const mediaType = mediaTypeMatch ? mediaTypeMatch[1] : "image/jpeg";
+  const base64Data = image.replace(/^data:[^;]+;base64,/, "");
 
   const response = await client.messages.create({
     model: "claude-sonnet-4-20250514",
@@ -63,11 +64,11 @@ strokeCount: kanjiInNameの全漢字の画数合計を計算。`,
 
   const text =
     response.content[0].type === "text" ? response.content[0].text : "";
+  const cleaned = text.replace(/```json\n?/g, "").replace(/```\n?/g, "").trim();
 
   let parsed;
   try {
-    const jsonMatch = text.match(/\{[\s\S]*\}/);
-    parsed = JSON.parse(jsonMatch ? jsonMatch[0] : text);
+    parsed = JSON.parse(cleaned);
   } catch {
     return NextResponse.json(
       { error: "解析結果のパースに失敗しました", raw: text },
